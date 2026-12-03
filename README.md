@@ -6,8 +6,8 @@ A React weather app that shows the **current weather** and a **5-day forecast** 
 Search by name, or use your browser location. The background theme changes with the weather
 (clear day/night, clouds, rain, thunder, snow, mist).
 
-- **Live app:** https://REPLACE-WITH-YOUR-VERCEL-URL.vercel.app
-- **GitHub:** https://github.com/REPLACE-WITH-YOUR-USERNAME/101572409_comp3123_labtest2
+- **Live app:** https://101572409comp3123labtest2-5a7pq2mcc-bookit1.vercel.app
+- **GitHub:** https://github.com/7harlot/101572409_comp3123_labtest2
 
 ## API used
 
