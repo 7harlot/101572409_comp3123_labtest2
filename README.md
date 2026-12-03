@@ -83,17 +83,17 @@ Other scripts: `npm test` (22 tests), `npm run build` (production build to `dist
 
 ## Screenshots
 
-> Add your screenshots to the `screenshots/` folder with these names.
-
 | Screen | Description |
 |---|---|
-| ![Toronto](screenshots/01-toronto-current.png) | Default view: Toronto current weather, 5-day forecast, details |
-| ![Search](screenshots/02-search-other-city.png) | After searching another city (theme changes with the weather) |
-| ![Fahrenheit](screenshots/03-fahrenheit.png) | Same city in °F |
-| ![Error](screenshots/04-city-not-found.png) | Error message for a city that does not exist |
-| ![Mobile](screenshots/05-mobile.png) | Responsive layout on a phone-sized screen |
-| ![Postman](screenshots/06-postman-current.png) | Postman: current weather request |
-| ![Postman forecast](screenshots/07-postman-forecast.png) | Postman: forecast request |
+| ![Toronto in Celsius](screenshots/c_weather_live.png) | Default view on load: Toronto current weather (°C), 5-day forecast and the details grid |
+| ![Search: Tokyo](screenshots/02-search-tokyo.jpg) | After searching "Tokyo": data, local date/time and the theme all change (clear-night background) |
+| ![Fahrenheit](screenshots/f_weather.png) | °F toggle: temperatures and wind convert instantly without a new API call |
+| ![City not found](screenshots/error_city_not_found.png) | Searching a city that doesn't exist shows a friendly error and keeps the last good data on screen |
+| ![Mobile](screenshots/05-mobile.png) | Responsive layout at phone width (375px): cards stack vertically |
+| ![Postman current](screenshots/06-postman-current.png) | Postman: `GET /data/2.5/weather?q=Toronto` (current weather) |
+| ![Postman forecast](screenshots/07-postman-forecast.png) | Postman: `GET /data/2.5/forecast?q=Toronto` (5-day forecast) |
+| ![Postman 404](screenshots/09-postman-404.png) | Postman: unknown city returns `404 city not found` (the app turns this into a friendly message) |
+| ![Postman runner](screenshots/08-postman-runner.png) | Postman Collection Runner: all three requests (current 200, forecast 200, unknown city 404) |
 
 ## Notes and assumptions
 
