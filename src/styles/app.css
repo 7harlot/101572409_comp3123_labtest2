@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Weather Now: styles
+   Theme colours are CSS variables. The <div class="app theme-xxx"> class
+   (picked from the OWM condition code) swaps the background per weather.
+   ========================================================================== */
+
+:root {
+  --font-main: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --glass: rgba(255, 255, 255, 0.14);
+  --glass-strong: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --card-dark: rgba(10, 16, 30, 0.82);
+  --accent: #ffb547;
+  --danger: #ff6b6b;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: var(--font-main);
+  color: var(--text);
+  background: #1d2b4a; /* fallback before React paints */
+}
+
+/* ---------- Weather themes (background of the whole app) ---------- */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  background: linear-gradient(160deg, #3a6ea5, #1d2b4a);
+  transition: background 0.8s ease;
+}
+.theme-clear-day    { background: linear-gradient(160deg, #47b5ff 0%, #2f80ed 45%, #f6c667 120%); }
+.theme-clear-night  { background: linear-gradient(160deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+.theme-clouds-day   { background: linear-gradient(160deg, #8e9eab 0%, #5f7a95 60%, #3d5168 100%); }
+.theme-clouds-night { background: linear-gradient(160deg, #232526 0%, #414345 100%); }
+.theme-rain         { background: linear-gradient(160deg, #4b6cb7 0%, #182848 100%); }
+.theme-thunder      { background: linear-gradient(160deg, #373b44 0%, #4286f4 160%); }
+.theme-snow         { background: linear-gradient(160deg, #e6edf5 0%, #9fb6cd 60%, #6d87a3 100%); }
+.theme-mist         { background: linear-gradient(160deg, #bdc3c7 0%, #6c7a89 100%); }
+
+/* ---------- Header / footer ---------- */
+.app__header {
+  width: min(1040px, 100%);
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.app__header h1 { margin: 0; font-weight: 300; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.app__header h1 strong { font-weight: 700; }
+
+.app__footer {
+  margin-top: auto;
+  padding-top: 24px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.app__footer a { color: var(--text); }
+
+/* ---------- Layout: dark card on the left, glass panel on the right ---------- */
+.dashboard {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+.current-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--card-dark);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  transform: scale(1.03); /* pops out over the panel, like the reference design */
+}
+.current-card--empty { align-items: center; justify-content: center; color: var(--text-muted); }
+.current-card__day { margin: 0; font-size: 1.9rem; font-weight: 600; }
+.current-card__date, .current-card__updated { margin: 2px 0; color: var(--text-muted); font-size: 0.9rem; }
+.current-card__place { margin: 10px 0 0; font-weight: 500; }
+.current-card__icon { width: 160px; height: 160px; margin: 4px auto; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35)); }
+.current-card__temp { margin: 0; font-size: clamp(3.2rem, 8vw, 4.4rem); font-weight: 700; line-height: 1; }
+.current-card__condition { margin: 6px 0 2px; font-size: 1.15rem; font-weight: 500; }
+.current-card__range { margin: 0; color: var(--text-muted); }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 26px 26px 40px;
+  margin-left: -14px; /* tuck behind the dark card */
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------- Search ---------- */
+.search-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.search-bar input {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  color: #1d2b4a;
+  background: rgba(255, 255, 255, 0.95);
+}
+.search-bar input:focus-visible { outline: 3px solid var(--accent); }
+.search-bar button, .status button, .unit-toggle button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+}
+.search-bar button {
+  padding: 12px 20px;
+  font-weight: 600;
+  color: #1d2b4a;
+  background: var(--accent);
+}
+.search-bar .icon-button { padding: 12px 14px; background: var(--glass-strong); }
+.search-bar button:disabled { opacity: 0.55; cursor: not-allowed; }
+.search-bar button:focus-visible, .unit-toggle button:focus-visible { outline: 3px solid #fff; }
+.search-bar__error { flex-basis: 100%; margin: 0; font-size: 0.85rem; color: #ffe0e0; }
+
+/* ---------- Unit toggle ---------- */
+.unit-toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--glass); }
+.unit-toggle button { padding: 6px 14px; color: var(--text); background: transparent; }
+.unit-toggle button.is-active { color: #1d2b4a; background: #fff; font-weight: 600; }
+
+/* ---------- Status ---------- */
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+}
+.status--loading { justify-content: flex-start; background: var(--glass); }
+.status--error { background: rgba(255, 107, 107, 0.25); border: 1px solid var(--danger); }
+.status button { padding: 6px 14px; background: #fff; color: #1d2b4a; font-weight: 600; }
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Forecast ---------- */
+.section-title { margin: 0 0 10px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.forecast__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.forecast__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border-radius: 16px;
+  background: var(--glass);
+  font-size: 0.9rem;
+}
+.forecast__day.is-today { background: rgba(255, 255, 255, 0.92); color: #1d2b4a; }
+.forecast__day.is-today .forecast__temps span { color: #4a5a75; }
+.forecast__label { font-weight: 500; }
+.forecast__temps span { color: var(--text-muted); }
+.forecast__pop { font-size: 0.75rem; margin-top: 2px; }
+
+/* ---------- Details grid ---------- */
+.details__grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.details__item { padding: 12px 14px; border-radius: 14px; background: rgba(10, 16, 30, 0.35); }
+.details__item dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.details__item dd { margin: 4px 0 0; font-size: 1.05rem; font-weight: 600; }
+
+/* ---------- Snow theme is light, so darken text for contrast ---------- */
+.theme-snow .app__header, .theme-snow .app__footer, .theme-snow .app__footer a { color: #1d2b4a; }
+
+/* ---------- Accessibility helper ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app { transition: none; }
+  .spinner { animation-duration: 2s; }
+}
+
+/* ---------- Responsive: stack on tablets / phones ---------- */
+@media (max-width: 820px) {
+  .dashboard { grid-template-columns: 1fr; }
+  .current-card { transform: none; }
+  .panel { margin-left: 0; margin-top: 16px; padding: 20px; border-radius: var(--radius); }
+  .details__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .forecast__list { grid-template-columns: repeat(5, minmax(56px, 1fr)); overflow-x: auto; }
+  .forecast__day img { width: 40px; height: 40px; }
+}

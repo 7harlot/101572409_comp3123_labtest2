@@ -1,0 +1,46 @@
+{
+  "info": {
+    "name": "COMP3123 Lab Test 2 - OpenWeatherMap",
+    "description": "Requests used by the weather app. Set the collection variable APIkey to your OpenWeatherMap key before sending.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "APIkey", "value": "" }],
+  "item": [
+    {
+      "name": "Current_City_Weather",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?q=Toronto&appid={{APIkey}}",
+          "protocol": "https", "host": ["api", "openweathermap", "org"],
+          "path": ["data", "2.5", "weather"],
+          "query": [{ "key": "q", "value": "Toronto" }, { "key": "appid", "value": "{{APIkey}}" }]
+        }
+      }
+    },
+    {
+      "name": "Five_Day_Forecast",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/forecast?q=Toronto&appid={{APIkey}}",
+          "protocol": "https", "host": ["api", "openweathermap", "org"],
+          "path": ["data", "2.5", "forecast"],
+          "query": [{ "key": "q", "value": "Toronto" }, { "key": "appid", "value": "{{APIkey}}" }]
+        }
+      }
+    },
+    {
+      "name": "City_Not_Found_404",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?q=Atlantisss&appid={{APIkey}}",
+          "protocol": "https", "host": ["api", "openweathermap", "org"],
+          "path": ["data", "2.5", "weather"],
+          "query": [{ "key": "q", "value": "Atlantisss" }, { "key": "appid", "value": "{{APIkey}}" }]
+        }
+      }
+    }
+  ]
+}
